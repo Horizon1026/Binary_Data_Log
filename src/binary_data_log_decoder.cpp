@@ -276,10 +276,12 @@ bool BinaryDataLog::LoadOnePackageWithDynamicSize(PackageInfo &package_info, uin
             break;
         }
 
-        case ItemType::kPointCloud: {
+        case ItemType::kPointCloud:
+        case ItemType::kRgbPointCloud: {
             uint32_t num_of_points = 0;
             file_r_ptr_->read(reinterpret_cast<char *>(&num_of_points), 4);
-            data_size = 4 + num_of_points * 3 * sizeof(float);
+            data_size = 4 + num_of_points *
+                                (package_info.items.front().type == ItemType::kRgbPointCloud ? (3 * sizeof(float) + 3 * sizeof(uint8_t)) : 3 * sizeof(float));
             file_r_ptr_->seekg(-4, std::ios::cur);
             break;
         }

@@ -416,6 +416,27 @@ class BinaryDataLog:
 
         return self._write_record(package_id, bytes(payload), time_stamp_s)
 
+    def record_rgb_point_cloud(self, package_id: int, points: Sequence[Any], step: int = 1, time_stamp_s: float | None = None) -> bool:
+        """Record kRgbPointCloud from (x, y, z, r, g, b) points; RGB values are uint8."""
+        package = self._get_package_for_recording(package_id, expected_item_type=ItemType.kRgbPointCloud)
+        if package is None:
+            return False
+        if not points:
+            raise ValueError(f"Point cloud of package {package_id} is empty.")
+        _check_uint_range(step, 0x7FFFFFFF, "step")
+        if step < 1:
+            raise ValueError("Step of point cloud should be positive.")
+        number_of_points = len(points) // step
+        payload = bytearray(_UINT32.pack(number_of_points))
+        for index in range(0, number_of_points * step, step):
+            point = list(_flatten_values(points[index]))
+            if len(point) != 6:
+                raise ValueError(f"RGB point {index} needs 6 values.")
+            for value in point[3:]:
+                _check_uint_range(value, 255, "RGB channel")
+            payload += struct.pack("<3f3B", *point)
+        return self._write_record(package_id, bytes(payload), time_stamp_s)
+
     # Record pairs of three-dimensional points.
     def record_line_cloud(self, package_id: int, lines: Sequence[Any], time_stamp_s: float | None = None) -> bool:
         """Record a package with kLineCloud item, which is 'RecordPackage(id, const std::vector<std::pair<Vec3, Vec3>> &line_cloud)'.

@@ -84,6 +84,14 @@ for each point cloud package:
     [30] - [33]: Point i + 1 position x.
     ...
 
+for each RGB point cloud package:
+    [14] - [17]: Number of points in cloud (uint32_t).
+    Each point is exactly 15 bytes, without padding:
+    [18] - [29]: Point i position x, y, z (three float32 values).
+    [30] - [32]: Point i color r, g, b (three uint8_t values).
+    [33] - [47]: Point i + 1.
+    ...
+
 for each line cloud package:
     [14] - [17]: Number of lines in cloud.
     [18] - [21]: Line i point 1 position x.
@@ -119,6 +127,7 @@ enum class ItemType : uint8_t {
     kMatrix = 14,
     kPointCloud = 15,
     kLineCloud = 16,
+    kRgbPointCloud = 17,
 };
 
 static std::vector<uint32_t> item_type_sizes = {
@@ -139,11 +148,12 @@ static std::vector<uint32_t> item_type_sizes = {
     0,   // kMatrix.
     0,   // kPointCloud.
     0,   // kLineCloud.
+    0,   // kRgbPointCloud.
 };
 
 static std::vector<std::string> item_type_strings = {
     "kUint8",  "kInt8",    "kUint16",   "kInt16", "kUint32",   "kInt32",  "kUint64",     "kInt64",     "kFloat",
-    "kDouble", "kVector3", "kPose6Dof", "kImage", "kPngImage", "kMatrix", "kPointCloud", "kLineCloud",
+    "kDouble", "kVector3", "kPose6Dof", "kImage", "kPngImage", "kMatrix", "kPointCloud", "kLineCloud", "kRgbPointCloud",
 };
 
 enum class DecodeType : uint8_t {

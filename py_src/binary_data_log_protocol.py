@@ -42,6 +42,7 @@ Binary data of each type of package:
     - kPngImage: [0] - [3]: number of bytes in png file. [4] - [n]: binary data of png file.
     - kMatrix: [0] - [1]: rows. [2] - [3]: cols. [4] - [n]: float data, row major.
     - kPointCloud: [0] - [3]: number of points. Then x, y, z of each point, each is a float.
+    - kRgbPointCloud: [0] - [3]: number of points. Then x/y/z float32 and r/g/b uint8 per point (15 bytes, no padding).
     - kLineCloud: [0] - [3]: number of lines. Then 2 points of each line, each point is x, y, z floats.
     - Other static size types: memory of items, ordered as the items registered in the package.
 """
@@ -95,6 +96,7 @@ class ItemType(IntEnum):
     kMatrix = 14
     kPointCloud = 15
     kLineCloud = 16
+    kRgbPointCloud = 17
 
 
 ITEM_TYPE_NAMES: tuple[str, ...] = (
@@ -115,6 +117,7 @@ ITEM_TYPE_NAMES: tuple[str, ...] = (
     "kMatrix",
     "kPointCloud",
     "kLineCloud",
+    "kRgbPointCloud",
 )
 
 ITEM_TYPE_SIZES: tuple[int, ...] = (
@@ -135,6 +138,7 @@ ITEM_TYPE_SIZES: tuple[int, ...] = (
     0,   # kMatrix, which is unfixed size.
     0,   # kPointCloud, which is unfixed size.
     0,   # kLineCloud, which is unfixed size.
+    0,   # kRgbPointCloud, which is unfixed size.
 )
 
 ITEM_TYPE_STRUCT_FORMATS: tuple[str | None, ...] = (
@@ -155,6 +159,7 @@ ITEM_TYPE_STRUCT_FORMATS: tuple[str | None, ...] = (
     None,    # kMatrix.
     None,    # kPointCloud.
     None,    # kLineCloud.
+    None,    # kRgbPointCloud.
 )
 
 NUMBER_OF_VALUES_OF_VECTOR3: int = 3

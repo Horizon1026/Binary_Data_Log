@@ -4,6 +4,7 @@
 #include "binary_data_log_basic_type.h"
 #include "binary_data_log_file_protocal.h"
 
+#include "basic_type_rgbcolor.h"
 #include "datatype_image.h"
 
 #include "chrono"
@@ -45,6 +46,11 @@ public:
     bool RecordPackage(const uint16_t package_id, const std::vector<Vec3> &points_cloud, const double time_stamp_s);
     bool RecordPackage(const uint16_t package_id, const std::vector<Vec3> &points_cloud, const int32_t step);
     bool RecordPackage(const uint16_t package_id, const std::vector<Vec3> &points_cloud, const int32_t step, const double time_stamp_s);
+    bool RecordPackage(const uint16_t package_id, const std::vector<Vec3> &points_cloud, const std::vector<RgbPixel> &point_colors);
+    bool RecordPackage(const uint16_t package_id, const std::vector<Vec3> &points_cloud, const std::vector<RgbPixel> &point_colors, const double time_stamp_s);
+    bool RecordPackage(const uint16_t package_id, const std::vector<Vec3> &points_cloud, const std::vector<RgbPixel> &point_colors, const int32_t step);
+    bool RecordPackage(const uint16_t package_id, const std::vector<Vec3> &points_cloud, const std::vector<RgbPixel> &point_colors, const int32_t step,
+                       const double time_stamp_s);
     bool RecordPackage(const uint16_t package_id, const std::vector<std::pair<Vec3, Vec3>> &line_cloud);
     bool RecordPackage(const uint16_t package_id, const std::vector<std::pair<Vec3, Vec3>> &line_cloud, const double time_stamp_s);
 
