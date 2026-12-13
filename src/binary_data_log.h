@@ -8,6 +8,7 @@
 #include "datatype_image.h"
 
 #include "chrono"
+#include "cmath"
 #include "fstream"
 #include "iostream"
 #include "memory"
@@ -210,6 +211,10 @@ T BinaryDataLog::ConvertBytes(const uint8_t *bytes, ItemType type, DecodeType de
             const float t1 = 2.0f * (qy * qz + qx * qw);
             const float t2 = 1.0f - 2.0f * (qx * qx + qy * qy);
             value = std::atan2(t1, t2) * kRadToDeg;
+            break;
+        }
+        case DecodeType::kQuaternionToRotationAngle: {
+            value = 2.0f * std::acos(std::fmin(1.0f, std::fabs(qw))) * kRadToDeg;
             break;
         }
         case DecodeType::kVector2dToMod: {

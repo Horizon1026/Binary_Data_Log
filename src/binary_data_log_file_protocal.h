@@ -163,8 +163,9 @@ enum class DecodeType : uint8_t {
     kQuaternionToYaw = 3,
     kQuaternionToTilt = 4,
     kQuaternionToTorsion = 5,
-    kVector2dToMod = 6,
-    kVector3dToMod = 7,
+    kQuaternionToRotationAngle = 6,
+    kVector2dToMod = 7,
+    kVector3dToMod = 8,
 };
 
 static std::string binary_log_file_header = "BINARY_DATA_LOG";
